@@ -1,0 +1,26 @@
+name: Build RSDKv3 ARM64 Plus
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake build-essential libsdl2-dev libglew-dev libogg-dev libvorbis-dev libtheora-dev
+      - name: Build with Plus enabled
+        run: |
+          cmake -B build -DRETRO_DISABLE_PLUS=OFF -DRETRO_MOD_LOADER=ON
+          cmake --build build -j4
+      - name: Package binary and libs
+        run: |
+          mkdir -p out
+          cp build/RSDKv3* out/
+          cp -L /usr/lib/aarch64-linux-gnu/libGLEW.so* /usr/lib/aarch64-linux-gnu/libtheora*.so* /usr/lib/aarch64-linux-gnu/libogg.so* /usr/lib/aarch64-linux-gnu/libvorbis*.so* out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RSDKv3-ARM64-Plus
+          path: out/*
