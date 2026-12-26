@@ -18,7 +18,7 @@ jobs:
       - name: Package binary and libs
         run: |
           mkdir -p out
-          cp build/RSDKv3 out/
+          cp build/RSDKv3* out/
           cp -L /usr/lib/aarch64-linux-gnu/libGLEW.so* /usr/lib/aarch64-linux-gnu/libtheora*.so* /usr/lib/aarch64-linux-gnu/libogg.so* /usr/lib/aarch64-linux-gnu/libvorbis*.so* out/
       - uses: actions/upload-artifact@v4
         with:
