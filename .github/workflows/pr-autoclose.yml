@@ -19,11 +19,11 @@ jobs:
           cmake -B build -DRETRO_DISABLE_PLUS=OFF -DRETRO_MOD_LOADER=ON
           cmake --build build -j4
 
-      - name: Package binary and libs
+      - name: Package binary and all required libs
         run: |
           mkdir -p out
           cp build/RSDKv3* out/
-          cp -L /usr/lib/aarch64-linux-gnu/libGLEW.so* /usr/lib/aarch64-linux-gnu/libtheora*.so* /usr/lib/aarch64-linux-gnu/libogg.so* /usr/lib/aarch64-linux-gnu/libvorbis*.so* out/
+          ldd build/RSDKv3 | awk '{print $3}' | grep -E '^/lib|^/usr' | grep -vE 'libc\.so|libm\.so|libpthread|libdl\.so|librt\.so|ld-linux' | xargs -I '{}' cp -L '{}' out/
 
       - uses: actions/upload-artifact@v4
         with:
